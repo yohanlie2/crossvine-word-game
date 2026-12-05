@@ -2,7 +2,7 @@
 // draws this state, input.js feeds it moves, shots.js drives it with an autopilot.
 import {
   GRID_SIZE, SEED_WORD, RACK_SIZE, GOAL_WORDS, MAX_STRIKES,
-  POINTS_PER_LETTER, POINTS_PER_CROSSING, STREAK_BONUS,
+  POINTS_PER_LETTER, POINTS_PER_CROSSING, STREAK_BONUS, ROUND_SECONDS,
 } from './config.js';
 import { WORDS, isWord, letterBonus } from './words.js';
 import { mulberry32, shuffled, pick } from './random.js';
@@ -40,6 +40,18 @@ export function createWorld(rand) {
     message: '',
     lastGain: 0,
     targetWord: '',
+    timeLeft: ROUND_SECONDS,
+  };
+
+  /** One second of the clock. When it hits zero the round is over. */
+  world.tick = (seconds) => {
+    if (world.over) return;
+    world.timeLeft = Math.max(0, world.timeLeft - seconds);
+    if (world.timeLeft === 0) {
+      world.over = true;
+      world.won = false;
+      world.message = "Time's up — the vine wilted.";
+    }
   };
 
   /** Empty the board and plant the seed word across the middle row. */
@@ -58,6 +70,7 @@ export function createWorld(rand) {
     world.won = false;
     world.message = 'GARDEN is planted. Click a square, type a word that crosses it.';
     world.lastGain = 0;
+    world.timeLeft = ROUND_SECONDS;
     world.dealRack();
   };
 

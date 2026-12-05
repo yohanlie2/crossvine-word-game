@@ -50,6 +50,7 @@ export function stageShot(name, world, input) {
   world.reset();
   if (name === 'play') {
     autopilot(world, 3);
+    world.timeLeft = 134; // 2:14 left, mid-round
     // Stage one word in progress: the valid move with the most ghost letters.
     const move = showiestMove(world) ?? world.findMove();
     if (move) {
@@ -60,8 +61,20 @@ export function stageShot(name, world, input) {
     }
     return 'play';
   }
+  if (name === 'feedback') {
+    autopilot(world, 2);
+    world.timeLeft = 187; // 3:07 left
+    // One bad word, already struck: the message and the lost strike show.
+    world.plant('ZZZ', { r: 4, c: 1 }, 'across');
+    // And another bad word, typed but not yet planted: red ghost letters.
+    input.anchor = { r: 2, c: 3 };
+    input.dir = 'across';
+    input.draft = 'QXZ';
+    return 'play';
+  }
   if (name === 'end') {
     autopilot(world, 8);
+    world.timeLeft = 47; // finished with 0:47 to spare
     return 'end';
   }
   return 'title';

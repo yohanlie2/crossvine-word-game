@@ -7,6 +7,7 @@ export const GOAL_WORDS = 8;
 export const MAX_STRIKES = 3;
 export const MIN_WORD = 3;
 export const HINTS_PER_ROUND = 3;
+export const ROUND_SECONDS = 240;
 
 export const POINTS_PER_LETTER = 10;
 export const POINTS_PER_CROSSING = 15;

@@ -20,6 +20,7 @@ would spell nonsense sideways is refused.
 - Type a word from your rack and press Enter to plant it. Longer words, more
   crossings and rare letters (J, Q, X, Z) score more; streaks pay a bonus.
 - Plant 8 words to reach Full Bloom. Three bad words and the vine wilts.
+  You have 4 minutes on the clock.
 - Hints (3 per round) show a valid move on the board.
 
 ## Play it

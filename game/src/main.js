@@ -14,6 +14,7 @@ const el = {
   wordsLeft: $('words-left'),
   streak: $('streak'),
   strikes: $('strikes'),
+  time: $('time'),
   hints: $('hints'),
   message: $('message'),
   dirLabel: $('dir-label'),
@@ -30,9 +31,14 @@ const seed = Number(params.get('seed') ?? 1) || 1;
 
 const world = shot ? createSeededWorld(seed) : createWorld(Math.random);
 let renderer;
+let screen = 'title';
+function goScreen(name) {
+  screen = name;
+  renderer.showScreen(name);
+}
 const input = createInput(world, {
   onChange: (reason) => renderer.renderAll(reason),
-  onGameOver: () => renderer.showScreen('end'),
+  onGameOver: () => goScreen('end'),
 });
 renderer = createRenderer(world, input, el);
 
@@ -40,10 +46,21 @@ function newRound() {
   world.reset();
   input.clearAll();
   renderer.renderAll();
-  renderer.showScreen('play');
+  goScreen('play');
 }
 
-$('btn-start').addEventListener('click', () => renderer.showScreen('play'));
+// The clock runs only while a round is being played, never on a staged
+// screenshot scene and never on the title or end screens.
+if (!shot) {
+  setInterval(() => {
+    if (screen !== 'play' || world.over) return;
+    world.tick(1);
+    renderer.renderAll();
+    if (world.over) goScreen('end');
+  }, 1000);
+}
+
+$('btn-start').addEventListener('click', () => goScreen('play'));
 $('btn-again').addEventListener('click', newRound);
 $('btn-plant').addEventListener('click', () => input.plant());
 $('btn-clear').addEventListener('click', () => { input.clearDraft(); renderer.renderAll(); });
@@ -55,10 +72,10 @@ document.addEventListener('keydown', (event) => {
 });
 
 if (shot) {
-  const screen = stageShot(shot, world, input);
+  const staged = stageShot(shot, world, input);
   renderer.renderAll();
-  renderer.showScreen(screen);
+  goScreen(staged);
 } else {
   renderer.renderAll();
-  renderer.showScreen('title');
+  goScreen('title');
 }

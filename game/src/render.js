@@ -86,6 +86,10 @@ export function createRenderer(world, input, el) {
     el.streak.textContent = world.streak > 1 ? `🔥 ${world.streak} in a row` : 'No streak yet';
     el.strikes.textContent = '●'.repeat(MAX_STRIKES - world.strikes) + '○'.repeat(world.strikes);
     el.strikes.classList.toggle('danger', world.strikes === MAX_STRIKES - 1);
+    const mins = Math.floor(world.timeLeft / 60);
+    const secs = world.timeLeft % 60;
+    el.time.textContent = `${mins}:${String(secs).padStart(2, '0')}`;
+    el.time.classList.toggle('danger', world.timeLeft <= 30 && !world.over);
     el.hints.textContent = `Hints: ${world.hintsLeft}`;
     el.message.textContent = world.message;
     el.message.classList.toggle('bad', world.message.includes('not in') || world.message.includes('must cross') || world.message.includes('wilted') || world.message.includes('clashes') || world.message.includes('left in') || world.message.includes('Too short') || world.message.includes('off the board') || world.message.includes('Click a square'));
