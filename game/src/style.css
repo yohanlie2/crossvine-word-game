@@ -1,0 +1,97 @@
+/* CROSSVINE: a garden you spell. Deep leaf green, cream tiles, gold for rare letters. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #143522;
+  color: #f7f0dc;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#app { max-width: 560px; margin: 0 auto; padding: 12px 14px 28px; }
+header { text-align: center; margin-bottom: 10px; }
+header h1 { margin: 4px 0 2px; font-size: 34px; letter-spacing: 2px; color: #f7f0dc; }
+.tagline { margin: 0; font-style: italic; color: #bcd8a8; font-size: 15px; }
+
+#hud { display: flex; gap: 6px; margin: 10px 0; flex-wrap: wrap; }
+.hud-box {
+  flex: 1 1 auto; background: #1d4a2e; border: 1px solid #2f6b41;
+  border-radius: 8px; padding: 6px 8px; text-align: center; min-width: 70px;
+}
+.hud-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #9dbd8d; }
+.hud-value { font-size: 17px; font-weight: bold; }
+#strikes.danger { color: #e25f4b; }
+
+#play-area { position: relative; }
+#play-area.dimmed #board-wrap, #play-area.dimmed #rack, #play-area.dimmed #controls { opacity: 0.25; }
+#board-wrap { position: relative; display: flex; justify-content: center; }
+#board {
+  display: grid; grid-template-columns: repeat(9, 48px); grid-template-rows: repeat(9, 48px);
+  gap: 3px; background: #1d4a2e; padding: 8px; border-radius: 12px;
+  border: 2px solid #2f6b41;
+}
+.cell {
+  display: flex; align-items: center; justify-content: center;
+  background: #f7f0dc; color: #2b3a24; font-size: 24px; font-weight: bold;
+  border-radius: 6px; cursor: pointer; user-select: none;
+}
+.cell.filled { background: #d9e8b0; }
+.cell.anchor { outline: 3px solid #e9b44c; outline-offset: -3px; }
+.cell.hint { outline: 3px dashed #7ec850; outline-offset: -3px; }
+.cell.ghost { color: #7a6a45; }
+.cell.ghost-ok { background: #bfe3a0; color: #1d4a2e; }
+.cell.ghost-bad { background: #f2b8ae; color: #7a1f12; }
+.cell.ghost-mid { background: #efe6c8; }
+#board.shake { animation: shake 0.35s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.gain-pop {
+  position: absolute; top: 8px; right: 12px; font-size: 30px; font-weight: bold;
+  color: #e9b44c; text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  animation: rise 1.4s ease-out forwards; pointer-events: none;
+}
+@keyframes rise { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-34px); } }
+
+#message {
+  margin: 10px 0 4px; padding: 8px 10px; border-radius: 8px; text-align: center;
+  background: #1d4a2e; font-size: 15px; min-height: 38px;
+}
+#message.good { color: #bfe3a0; }
+#message.bad { color: #f2b8ae; }
+#rack-label { text-align: center; font-size: 12px; color: #9dbd8d; margin: 6px 0 4px; }
+#rack { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.tile {
+  width: 52px; height: 56px; border: none; border-radius: 8px; cursor: pointer;
+  background: #f7f0dc; color: #2b3a24; position: relative;
+  font-family: Georgia, serif; box-shadow: 0 2px 0 #cbbf9a;
+}
+.tile-letter { font-size: 26px; font-weight: bold; }
+.tile-bonus {
+  position: absolute; bottom: 2px; right: 5px; font-size: 11px; font-weight: bold; color: #a97c1e;
+}
+.tile.spent { opacity: 0.35; }
+
+#controls { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+button {
+  font-family: Georgia, serif; font-size: 15px; padding: 9px 12px; border-radius: 8px;
+  border: 1px solid #2f6b41; background: #1d4a2e; color: #f7f0dc; cursor: pointer;
+}
+button.primary { background: #e9b44c; border-color: #e9b44c; color: #2b2410; font-weight: bold; }
+button.big { font-size: 18px; padding: 12px 22px; margin-top: 8px; }
+
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center;
+  background: rgba(20, 53, 34, 0.92); border-radius: 12px; z-index: 5; padding: 18px 0;
+}
+.overlay.hidden { display: none; }
+.panel { max-width: 480px; padding: 6px 22px; text-align: center; }
+.panel h2 { font-size: 30px; margin: 6px 0; letter-spacing: 2px; }
+.panel .twist { font-size: 16px; line-height: 1.5; }
+.panel .howto { text-align: left; font-size: 15px; line-height: 1.55; padding-left: 22px; }
+.panel .goal { font-size: 16px; color: #e9b44c; }
+.panel .controls-note { font-size: 13px; color: #9dbd8d; line-height: 1.5; }
+.panel .fine { font-size: 12px; color: #7ba06c; }
+#end-stats { font-size: 17px; line-height: 1.8; margin: 8px 0; }
+#end-stats b { color: #e9b44c; }
+#end-title { font-size: 30px; }

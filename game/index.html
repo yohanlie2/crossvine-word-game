@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROSSVINE — grow a crossword vine</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🌿 CROSSVINE</h1>
+    <p class="tagline">Grow a crossword vine — every word you plant must cross the one before it.</p>
+  </header>
+
+  <div id="hud">
+    <div class="hud-box"><span class="hud-label">Score</span><span id="score" class="hud-value">0</span></div>
+    <div class="hud-box"><span class="hud-label">Words</span><span id="words-left" class="hud-value">0 / 8 words</span></div>
+    <div class="hud-box"><span class="hud-label">Streak</span><span id="streak" class="hud-value">No streak yet</span></div>
+    <div class="hud-box"><span class="hud-label">Strikes</span><span id="strikes" class="hud-value">●●●</span></div>
+    <div class="hud-box"><span class="hud-label" id="hints">Hints: 3</span></div>
+  </div>
+
+  <div id="play-area">
+    <div id="board-wrap">
+      <div id="board"></div>
+    </div>
+
+    <div id="message" class="good">GARDEN is planted. Click a square, type a word that crosses it.</div>
+
+    <div id="rack-label">Your rack — click a tile or type the letters</div>
+    <div id="rack"></div>
+
+    <div id="controls">
+      <button id="btn-plant" class="primary">🌱 Plant word (Enter)</button>
+      <button id="btn-dir">Direction: <span id="dir-label">Across →</span></button>
+      <button id="btn-clear">Clear</button>
+      <button id="btn-hint">💡 Hint</button>
+    </div>
+
+    <div id="screen-title" class="overlay">
+      <div class="panel">
+        <h2>🌿 CROSSVINE</h2>
+        <p class="twist">The twist: <b>every word you plant must cross a word already on the board.</b> Your vine only grows by touching itself — so every move is a little crossword puzzle.</p>
+        <ol class="howto">
+          <li><b>Click a square</b> on the board to set where your word starts. Click it again (or press Tab) to turn it down.</li>
+          <li><b>Type a word</b> from your rack — it must cross a planted word, and it must be in the word book (460 words). Every line on the board stays a real word: no sideways nonsense.</li>
+          <li><b>Press Enter to plant.</b> Longer words, more crossings and rare letters (J, Q, X, Z) score more. Streaks pay a bonus.</li>
+        </ol>
+        <p class="goal">🎯 Plant <b>8 words</b> to reach Full Bloom. Three bad words and the vine wilts.</p>
+        <p class="controls-note">Controls: mouse to click squares and tiles · keyboard to type · Enter to plant · Backspace to undo · Esc to clear · Tab to turn</p>
+        <button id="btn-start" class="primary big">▶ Start planting</button>
+        <p class="fine">No network. No account. One round, about three minutes.</p>
+      </div>
+    </div>
+
+    <div id="screen-end" class="overlay hidden">
+      <div class="panel">
+        <h2 id="end-title">🌻 FULL BLOOM!</h2>
+        <div id="end-stats"></div>
+        <button id="btn-again" class="primary big">↻ Plant a new vine</button>
+        <p class="fine">Tip: long words across two planted words score the most — crossings pay 15 points each.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
